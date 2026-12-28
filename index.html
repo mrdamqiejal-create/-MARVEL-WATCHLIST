@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09090d">
+<title>Marvel Watchlist | Panduan MCU</title>
+<style>
+:root{--bg:#09090d;--panel:#15151d;--panel2:#1d1d27;--red:#e62429;--gold:#d6b46a;--muted:#a7a7b4;--line:#30303b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f7fa;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#09090deF;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+.nav{max-width:1120px;margin:auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.7px}.mark{background:var(--red);padding:7px 10px;border-radius:7px;font-size:20px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px}
+.navtag{font-size:11px;color:var(--gold);border:1px solid #66532c;padding:7px 10px;border-radius:30px}
+main{max-width:1120px;margin:auto;padding:22px 18px 60px}
+.hero{border:1px solid #35313a;border-radius:20px;padding:26px 22px;background:radial-gradient(ellipse at 85% 10%,#672025 0%,transparent 38%),linear-gradient(125deg,#19151a,#0d0d12 65%);overflow:hidden}
+.eyebrow{color:var(--gold);font-size:10px;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(29px,6vw,54px);line-height:1.02;max-width:650px;margin:12px 0}.hero p{color:#c4c2ca;max-width:650px;line-height:1.6;font-size:14px}
+.btn{display:inline-block;background:var(--red);color:white;text-decoration:none;border:0;border-radius:8px;padding:11px 15px;font-weight:800;font-size:12px;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px}.stat b{font-size:25px;display:block}.stat span{color:var(--muted);font-size:11px}
+.progress{height:7px;background:#34343e;border-radius:20px;overflow:hidden;margin-top:10px}.progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .2s}
+.tools{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0 15px}.tools input,.tools select{background:var(--panel);color:white;border:1px solid var(--line);border-radius:9px;padding:12px;font-size:13px;min-width:0}.tools input{flex:1;min-width:170px}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:25px 0 12px}.sectionhead h2{margin:0;font-size:20px}.sectionhead span{color:var(--muted);font-size:11px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:grid;grid-template-columns:92px 1fr;min-height:170px}
+.poster{background:linear-gradient(150deg,#4b151b,#171720 70%);display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;color:#f5d9d9;font-weight:900;font-size:12px;letter-spacing:1px;overflow:hidden}
+.poster img{width:100%;height:100%;object-fit:cover}
+.info{padding:12px;min-width:0}.kicker{font-size:9px;color:var(--gold);letter-spacing:1.2px;font-weight:800;text-transform:uppercase}
+.info h3{font-size:14px;line-height:1.25;margin:6px 0}.meta{font-size:10px;color:var(--muted);margin-bottom:8px}.desc{font-size:11px;line-height:1.45;color:#d0cfd6;margin:0 0 9px}
+.rating{font-size:10px;color:#f1cf78;margin-bottom:10px}.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.check{accent-color:var(--red);width:15px;height:15px}.actions label{font-size:10px;color:#ddd}.detail{border:1px solid #51404a;color:#f2c8c8;background:#24171d;border-radius:7px;padding:6px 8px;font-size:10px}
+.empty{color:var(--muted);text-align:center;padding:35px;background:var(--panel);border-radius:12px;grid-column:1/-1}
+footer{border-top:1px solid var(--line);margin-top:32px;padding:20px 0;color:var(--muted);font-size:10px;line-height:1.6}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;padding:18px;align-items:center;justify-content:center}.modal.show{display:flex}.dialog{background:#181820;border:1px solid #45404a;border-radius:16px;max-width:520px;width:100%;padding:20px;max-height:85vh;overflow:auto}.dialog h2{margin:5px 0 10px}.dialog p{color:#d0ced6;line-height:1.6;font-size:13px}.close{float:right;background:#333;border:0;color:white;padding:7px 10px;border-radius:7px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.card{grid-template-columns:105px 1fr}.hero{padding:42px}.stats{grid-template-columns:repeat(3,180px)}}
+@media(max-width:390px){.card{grid-template-columns:78px 1fr}.info{padding:9px}.desc{font-size:10px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="brand"><span class="mark">M</span><span>MARVEL WATCHLIST<small>PANDUAN TONTONAN MCU</small></span></div><span class="navtag">BAHASA MELAYU</span></div></header>
+<main>
+<section class="hero"><div class="eyebrow">PANDUAN KRONOLOGI MARVEL</div><h1>DUNIA MARVEL,<br>SATU PERJALANAN.</h1><p>Ikuti perjalanan Marvel Cinematic Universe melalui filem, siri dan tayangan khas. Tandakan apa yang sudah ditonton dan pantau kemajuan anda.</p><a class="btn" href="#senarai">LIHAT SENARAI MCU ↓</a></section>
+<section class="stats"><div class="stat"><b id="watched">0</b><span>Telah ditonton</span></div><div class="stat"><b id="total">0</b><span>Jumlah tajuk</span></div><div class="stat"><b id="percent">0%</b><span>Kemajuan tontonan</span><div class="progress"><div id="bar"></div></div></div></section>
+<div class="sectionhead" id="senarai"><h2>Senarai tontonan</h2><span id="shown"></span></div>
+<div class="tools"><input id="search" placeholder="Cari filem atau siri..." aria-label="Cari tajuk"><select id="type"><option value="Semua">Semua kategori</option><option>Filem</option><option>Siri</option><option>Khas / One-Shot</option></select><select id="status"><option value="Semua">Semua status</option><option value="Belum">Belum ditonton</option><option value="Sudah">Sudah ditonton</option></select></div>
+<div class="grid" id="list"></div>
+<footer>Nota: Senarai ini ialah asas projek dan susunannya merupakan panduan tontonan, bukan satu-satunya susunan kronologi rasmi. Rating IMDb berubah dari semasa ke semasa; rating angka akan diisi selepas semakan khusus bagi setiap tajuk. Kemajuan disimpan pada pelayar/peranti ini sahaja. Tajuk rasmi dikekalkan dalam bahasa asal, manakala penerangan dan menu menggunakan Bahasa Melayu.</footer>
+</main>
+<div class="modal" id="modal"><div class="dialog"><button class="close" onclick="closeModal()">Tutup ✕</button><div class="kicker" id="mtype"></div><h2 id="mtitle"></h2><div class="meta" id="mmeta"></div><p id="mdesc"></p><p id="mextra"></p></div></div>
+<script>
+const titles = [
+["Captain America: The First Avenger","Filem","2011","Fasa 1","Steve Rogers menjadi askar super ketika Perang Dunia Kedua dan berdepan organisasi HYDRA.","Tarikh tayangan: 22 Julai 2011","1939–1945"],
+["Agent Carter","Siri","2015–2016","Marvel Television","Peggy Carter membina kerjaya dalam agensi rahsia selepas kehilangan Steve Rogers.","Tarikh tayangan: 6 Januari 2015","Selepas Perang Dunia Kedua"],
+["Captain Marvel","Filem","2019","Fasa 3","Carol Danvers menemui asal-usul kuasanya ketika konflik antara bangsa Kree dan Skrull.","Tarikh tayangan: 8 Mac 2019","1995"],
+["Iron Man","Filem","2008","Fasa 1","Tony Stark, seorang pencipta dan usahawan, membina sut berteknologi tinggi yang mengubah hidupnya.","Tarikh tayangan: 2 Mei 2008","Era moden MCU"],
+["Iron Man 2","Filem","2010","Fasa 1","Tony Stark berdepan tekanan kerajaan, pesaing baharu dan kesan teknologi reaktor arkanya.","Tarikh tayangan: 7 Mei 2010","Selepas Iron Man"],
+["The Incredible Hulk","Filem","2008","Fasa 1","Bruce Banner mencari cara mengawal perubahan dirinya sambil diburu pihak tentera.","Tarikh tayangan: 13 Jun 2008","Era moden MCU"],
+["Thor","Filem","2011","Fasa 1","Thor dibuang ke Bumi dan perlu belajar erti tanggungjawab sebelum layak kembali ke Asgard.","Tarikh tayangan: 6 Mei 2011","Sekitar peristiwa Iron Man 2"],
+["The Avengers","Filem","2012","Fasa 1","Nick Fury mengumpulkan wira luar biasa untuk menghadapi ancaman besar terhadap Bumi.","Tarikh tayangan: 4 Mei 2012","2012"],
+["Iron Man 3","Filem","2013","Fasa 2","Tony Stark bergelut dengan kesan peristiwa New York sambil menyiasat ancaman baharu.","Tarikh tayangan: 3 Mei 2013","Selepas The Avengers"],
+["Thor: The Dark World","Filem","2013","Fasa 2","Thor bekerjasama dengan sekutunya untuk menghalang kuasa purba daripada menenggelamkan alam semesta dalam kegelapan.","Tarikh tayangan: 8 November 2013","Selepas The Avengers"],
+["Captain America: The Winter Soldier","Filem","2014","Fasa 2","Steve Rogers menemui rahsia besar yang menggugat kepercayaannya terhadap sebuah agensi keselamatan.","Tarikh tayangan: 4 April 2014","2014"],
+["Guardians of the Galaxy","Filem","2014","Fasa 2","Sekumpulan individu luar biasa yang tidak sehaluan terpaksa bekerjasama untuk melindungi sebuah artifak berbahaya.","Tarikh tayangan: 1 Ogos 2014","2014"],
+["Guardians of the Galaxy Vol. 2","Filem","2017","Fasa 3","Penjaga Galaksi meneroka asal-usul Peter Quill dan mengukuhkan hubungan seperti sebuah keluarga.","Tarikh tayangan: 5 Mei 2017","Tidak lama selepas filem pertama"],
+["Avengers: Age of Ultron","Filem","2015","Fasa 2","Usaha Tony Stark mencipta sistem perlindungan membawa kepada kemunculan ancaman kecerdasan buatan.","Tarikh tayangan: 1 Mei 2015","2015"],
+["Ant-Man","Filem","2015","Fasa 2","Scott Lang menerima peluang kedua apabila Hank Pym merekrutnya untuk menggunakan teknologi pengecilan.","Tarikh tayangan: 17 Julai 2015","2015"],
+["Captain America: Civil War","Filem","2016","Fasa 3","Perbezaan pandangan tentang kawalan wira memecahkan hubungan antara Steve Rogers dan Tony Stark.","Tarikh tayangan: 6 Mei 2016","2016"],
+["Black Widow","Filem","2021","Fasa 4","Natasha Romanoff berdepan masa lalunya dan jaringan yang membentuk kehidupannya sebagai Black Widow.","Tarikh tayangan: 9 Julai 2021","Selepas Civil War"],
+["Black Panther","Filem","2018","Fasa 3","T'Challa kembali ke Wakanda untuk memikul tanggungjawab sebagai raja dan pelindung negaranya.","Tarikh tayangan: 16 Februari 2018","Selepas Civil War"],
+["Spider-Man: Homecoming","Filem","2017","Fasa 3","Peter Parker cuba mengimbangi kehidupan sekolah dengan tanggungjawab sebagai wira muda.","Tarikh tayangan: 7 Julai 2017","Selepas Civil War"],
+["Doctor Strange","Filem","2016","Fasa 3","Selepas kehidupannya berubah, Stephen Strange mempelajari seni mistik untuk melindungi realiti.","Tarikh tayangan: 4 November 2016","2016–2017"],
+["Thor: Ragnarok","Filem","2017","Fasa 3","Thor perlu menghalang kemusnahan Asgard dengan bantuan sekutu yang tidak dijangka.","Tarikh tayangan: 3 November 2017","2017"],
+["Ant-Man and the Wasp","Filem","2018","Fasa 3","Scott Lang dan Hope van Dyne menjalankan misi yang berkait dengan dunia kuantum.","Tarikh tayangan: 6 Julai 2018","Sebelum dan semasa Infinity War"],
+["Avengers: Infinity War","Filem","2018","Fasa 3","Thanos memulakan usaha mengumpulkan Batu Infiniti, memaksa wira dari seluruh galaksi bersatu.","Tarikh tayangan: 27 April 2018","2018"],
+["Avengers: Endgame","Filem","2019","Fasa 3","Selepas kehilangan besar, para wira mencari jalan untuk memulihkan alam semesta.","Tarikh tayangan: 26 April 2019","2018–2023"],
+["Loki","Siri","2021–2023","Fasa 4–5","Loki terlibat dengan organisasi yang mengawasi garis masa selepas peristiwa di luar jangkaan.","Tarikh tayangan: 9 Jun 2021","Garis masa bercabang"],
+["WandaVision","Siri","2021","Fasa 4","Wanda Maximoff dan Vision menjalani kehidupan pinggir bandar yang menyimpan misteri besar.","Tarikh tayangan: 15 Januari 2021","Selepas Endgame"],
+["The Falcon and the Winter Soldier","Siri","2021","Fasa 4","Sam Wilson dan Bucky Barnes menghadapi cabaran baharu berkaitan legasi Captain America.","Tarikh tayangan: 19 Mac 2021","Selepas Endgame"],
+["Shang-Chi and the Legend of the Ten Rings","Filem","2021","Fasa 4","Shang-Chi berdepan sejarah keluarganya dan organisasi yang mempunyai pengaruh besar.","Tarikh tayangan: 3 September 2021","Selepas Endgame"],
+["Eternals","Filem","2021","Fasa 4","Sekumpulan makhluk berkuasa yang hidup sejak zaman purba kembali bersatu untuk menghadapi ancaman terhadap Bumi.","Tarikh tayangan: 5 November 2021","Merentasi sejarah hingga era moden"],
+["Spider-Man: Far From Home","Filem","2019","Fasa 3","Peter Parker cuba menikmati perjalanan sekolah, tetapi ancaman baharu mengganggu rancangannya.","Tarikh tayangan: 2 Julai 2019","Selepas Endgame"],
+["Spider-Man: No Way Home","Filem","2021","Fasa 4","Satu permintaan yang tidak menjadi seperti dirancang membawa Peter Parker berdepan akibat merentasi realiti.","Tarikh tayangan: 17 Disember 2021","Selepas Far From Home"],
+["Doctor Strange in the Multiverse of Madness","Filem","2022","Fasa 4","Stephen Strange mengembara merentasi realiti dan menghadapi akibat kuasa multiverse.","Tarikh tayangan: 6 Mei 2022","Selepas No Way Home"],
+["Hawkeye","Siri","2021","Fasa 4","Clint Barton bekerjasama dengan pemanah muda, Kate Bishop, ketika berdepan urusan lama.","Tarikh tayangan: 24 November 2021","Musim perayaan 2024"],
+["Moon Knight","Siri","2022","Fasa 4","Marc Spector terheret ke dalam konflik yang menghubungkan dirinya dengan kuasa dewa Mesir.","Tarikh tayangan: 30 Mac 2022","Era selepas Endgame"],
+["Ms. Marvel","Siri","2022","Fasa 4","Kamala Khan menemui kuasa luar biasa dan belajar memahami identiti serta tanggungjawabnya.","Tarikh tayangan: 8 Jun 2022","Era selepas Endgame"],
+["Thor: Love and Thunder","Filem","2022","Fasa 4","Thor memulakan perjalanan baharu dan berdepan ancaman yang menyasarkan para dewa.","Tarikh tayangan: 8 Julai 2022","Selepas Endgame"],
+["Black Panther: Wakanda Forever","Filem","2022","Fasa 4","Wakanda berusaha meneruskan legasi T'Challa sambil menghadapi cabaran dari luar negaranya.","Tarikh tayangan: 11 November 2022","Selepas Endgame"],
+["She-Hulk: Attorney at Law","Siri","2022","Fasa 4","Jennifer Walters mengimbangi kerjaya sebagai peguam dengan kehidupan baharunya sebagai She-Hulk.","Tarikh tayangan: 18 Ogos 2022","Era selepas Endgame"],
+["Werewolf by Night","Khas / One-Shot","2022","Khas Marvel","Sekumpulan pemburu raksasa berkumpul untuk satu pertandingan misteri yang luar biasa.","Tarikh tayangan: 7 Oktober 2022","Era moden MCU"],
+["The Guardians of the Galaxy Holiday Special","Khas / One-Shot","2022","Khas Marvel","Mantis dan Drax merancang kejutan untuk Peter Quill sempena musim perayaan.","Tarikh tayangan: 25 November 2022","Selepas Love and Thunder"],
+["Ant-Man and the Wasp: Quantumania","Filem","2023","Fasa 5","Keluarga Ant-Man meneroka Alam Kuantum dan menemui ancaman yang lebih besar daripada jangkaan.","Tarikh tayangan: 17 Februari 2023","Era selepas Endgame"],
+["Guardians of the Galaxy Vol. 3","Filem","2023","Fasa 5","Penjaga Galaksi menjalankan misi penting yang menguji persahabatan dan masa lalu Rocket.","Tarikh tayangan: 5 Mei 2023","Selepas Holiday Special"],
+["Secret Invasion","Siri","2023","Fasa 5","Nick Fury menyiasat penyusupan rahsia Skrull yang mengancam kestabilan dunia.","Tarikh tayangan: 21 Jun 2023","Era selepas Endgame"],
+["The Marvels","Filem","2023","Fasa 5","Carol Danvers, Monica Rambeau dan Kamala Khan mendapati kuasa mereka saling berkait.","Tarikh tayangan: 10 November 2023","Selepas Ms. Marvel"],
+["Echo","Siri","2024","Fasa 5","Maya Lopez kembali ke kampung halamannya dan berdepan masa lalu serta keluarganya.","Tarikh tayangan: 9 Januari 2024","Selepas Hawkeye"],
+["Deadpool & Wolverine","Filem","2024","Fasa 5","Deadpool terlibat dalam perjalanan merentasi multiverse yang membawanya bertemu Wolverine.","Tarikh tayangan: 26 Julai 2024","Garis masa multiverse"],
+["Agatha All Along","Siri","2024","Fasa 5","Agatha Harkness cuba mendapatkan semula kuasanya melalui perjalanan misteri bersama kumpulan baharu.","Tarikh tayangan: 18 September 2024","Selepas WandaVision"],
+["Captain America: Brave New World","Filem","2025","Fasa 5","Sam Wilson menjalankan tugas sebagai Captain America ketika berdepan konflik antarabangsa.","Tarikh tayangan: 14 Februari 2025","Selepas siri The Falcon and the Winter Soldier"],
+["Daredevil: Born Again","Siri","2025–","Marvel Television","Matt Murdock kembali mengimbangi tugas sebagai peguam dan pelindung jalanan di New York.","Tarikh tayangan: 4 Mac 2025","Era moden MCU"],
+["Thunderbolts*","Filem","2025","Fasa 5","Sekumpulan individu dengan masa lalu rumit dihimpunkan untuk satu misi berbahaya.","Tarikh tayangan: 2 Mei 2025","Selepas Brave New World"],
+["Ironheart","Siri","2025","Marvel Television","Riri Williams menggabungkan kepintaran teknologi dengan cabaran baharu selepas peristiwa di Wakanda.","Tarikh tayangan: 24 Jun 2025","Selepas Wakanda Forever"],
+["The Fantastic Four: First Steps","Filem","2025","Fasa 6","Keluarga adiwira dari dunia retro-futuristik berdepan ancaman kosmik yang menguji ikatan mereka.","Tarikh tayangan: 25 Julai 2025","Dunia alternatif, era 1960-an"],
+["Wonder Man","Siri","2026","Marvel Television","Simon Williams mengejar peluang dalam dunia hiburan ketika kehidupan sebenarnya mula berubah.","Tarikh tayangan: 27 Januari 2026","Maklumat kronologi perlu disahkan"],
+["Avengers: Doomsday","Filem","2026","Fasa 6","Ancaman baharu menghimpunkan wira-wira dari pelbagai sudut alam Marvel.","Tarikh tayangan: 18 Disember 2026","Kedudukan kronologi perlu disahkan"]
+];
+const key='mcuWatchedV1';
+let watched=JSON.parse(localStorage.getItem(key)||'{}');
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function updateStats(){let n=Object.values(watched).filter(Boolean).length,p=Math.round(n/titles.length*100);document.getElementById('watched').textContent=n;document.getElementById('total').textContent=titles.length;document.getElementById('percent').textContent=p+'%';document.getElementById('bar').style.width=p+'%';}
+function render(){let q=document.getElementById('search').value.toLowerCase(),t=document.getElementById('type').value,s=document.getElementById('status').value;let found=titles.map((x,i)=>({...x,id:i})).filter(x=>(x[0]+' '+x[3]+' '+x[4]).toLowerCase().includes(q)&&(t==='Semua'||x[1]===t)&&(s==='Semua'||(s==='Sudah'?watched[x.id]:!watched[x.id])));document.getElementById('shown').textContent=found.length+' tajuk dipaparkan';document.getElementById('list').innerHTML=found.length?found.map(x=>`<article class="card"><div class="poster">${esc(x[0].split(':')[0])}</div><div class="info"><div class="kicker">${esc(x[3])} · ${esc(x[1])}</div><h3>${esc(x[0])}</h3><div class="meta">${esc(x[2])} · ${esc(x[5])}</div><p class="desc">${esc(x[4])}</p><div class="rating">★ IMDb: rating akan disemak / boleh berubah</div><div class="actions"><label><input class="check" type="checkbox" ${watched[x.id]?'checked':''} onchange="toggle(${x.id},this.checked)"> Sudah ditonton</label><button class="detail" onclick="details(${x.id})">Maklumat lanjut</button></div></div></article>`).join(''):'<div class="empty">Tiada tajuk ditemui. Cuba carian atau penapis lain.</div>';updateStats();}
+function toggle(i,v){watched[i]=v;localStorage.setItem(key,JSON.stringify(watched));render();}
+function details(i){let x=titles[i];document.getElementById('mtype').textContent=x[3]+' · '+x[1];document.getElementById('mtitle').textContent=x[0];document.getElementById('mmeta').textContent=x[2]+' | '+x[5];document.getElementById('mdesc').textContent=x[4];document.getElementById('mextra').textContent='Kedudukan cerita: '+x[6]+'. Rating IMDb akan dikemas kini selepas semakan.';document.getElementById('modal').classList.add('show');}
+function closeModal(){document.getElementById('modal').classList.remove('show');}
+['search','type','status'].forEach(id=>document.getElementById(id).addEventListener('input',render));
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+render();
+</script>
+</body></html>
